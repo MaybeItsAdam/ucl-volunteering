@@ -53,3 +53,6 @@ html[data-nav="pop"]::view-transition-old(root) { animation-name: screen-to-righ
   html[data-nav]::view-transition-old(root),
   html[data-nav]::view-transition-new(root) { animation: none; }
 }
+
+/* The calendar kept for opening without a connection (/offline). */
+.saved-notice { margin: 0; padding: 8px max(12px, var(--safe-right)) 8px max(12px, var(--safe-left)); }

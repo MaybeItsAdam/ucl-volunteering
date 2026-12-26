@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { SavedNotice } from "@/components/public/SavedNotice";
 import { Sheet } from "@/components/Sheet";
 import { CalendarLinks } from "@/components/plan/CalendarLinks";
 import { dayLabel, googleAddUrl, hourLabel, timeRange, WEEKDAYS_SHORT, weekRange } from "@/components/plan/format";
@@ -130,6 +131,7 @@ export function PublicCalendar({
   feedUrl,
   toolboxCalendarUrl,
   now: serverNow,
+  savedAt,
 }: {
   societies: CommunitySociety[];
   events: CommunityEvent[];
@@ -145,6 +147,8 @@ export function PublicCalendar({
   toolboxCalendarUrl: string;
   /** The server's clock, so the first render matches it. */
   now: string;
+  /** Set on the copy kept on the phone, which may be days old: say when it's from, and go by the phone's clock. */
+  savedAt?: string;
 }) {
   const [now, setNow] = useState(() => new Date(serverNow));
   const today = londonDayKey(now);
@@ -170,8 +174,17 @@ export function PublicCalendar({
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
+    const first = savedAt
+      ? window.setTimeout(() => {
+          setNow(new Date());
+          setWeek(mondayOf(londonDayKey(new Date())));
+        }, 0)
+      : undefined;
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(first);
+    };
+  }, [savedAt]);
 
   // The societies hidden last time, once the page is in the browser.
   useEffect(() => {
@@ -455,6 +468,8 @@ export function PublicCalendar({
           )}
         </div>
       </div>
+
+      {savedAt && <SavedNotice savedAt={savedAt} />}
 
       {view === "week" && (
         <PhoneDays

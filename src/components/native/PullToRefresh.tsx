@@ -11,7 +11,8 @@ const MAX = 110;
 /** Long enough to see that something happened. */
 const MIN_SHOWN_MS = 600;
 // Things that own their own downward drag.
-const OWN_DRAG = ".leaflet-container, .modal-overlay, .app-tabs, .pub-nav, input, textarea, select, [data-no-swipe], [data-no-drag]";
+// (a pull that starts on a search box or a filter still counts).
+const OWN_DRAG = ".leaflet-container, .modal-overlay, .app-tabs, .pub-nav, textarea, input[type=range], [data-no-swipe], [data-no-drag]";
 
 function canPullFrom(target: EventTarget | null): boolean {
   if (!(target instanceof Element) || window.scrollY > 0 || document.body.style.position === "fixed") return false;

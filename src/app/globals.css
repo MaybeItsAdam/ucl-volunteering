@@ -432,7 +432,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); widt
    TABLES AND SUBNAV
    ========================================================================== */
 
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--raised); }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--raised); }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th {
   padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--alt);
