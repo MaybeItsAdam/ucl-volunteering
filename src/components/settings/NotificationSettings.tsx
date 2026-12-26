@@ -1,5 +1,6 @@
 "use client";
 
+import { useServerState } from "@/lib/useServerState";
 import { useState } from "react";
 import { BellOff, Smartphone } from "lucide-react";
 import { usePushDevice, type PushTopic } from "@/components/pushDevice";
@@ -83,7 +84,7 @@ export function NotificationSettings({ committee, phones }: { committee: boolean
 }
 
 function WebNotifications({ phones: initial }: { phones: number }) {
-  const [phones, setPhones] = useState(initial);
+  const [phones, setPhones] = useServerState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

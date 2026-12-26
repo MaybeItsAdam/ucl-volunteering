@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Download, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { DeleteAccount } from "@/components/settings/DeleteAccount";
+import { DownloadData } from "@/components/settings/DownloadData";
 import { NotificationSettings } from "@/components/settings/NotificationSettings";
 import { ThemeSetting } from "@/components/ThemeSetting";
 import { accountSummary, type AccountSummary } from "@/lib/account";
@@ -119,9 +120,7 @@ export default async function AccountPage() {
             Linked calendars only ever show the rest of the committee when you&apos;re busy, never what you&apos;re doing
           </p>
         ) : null}
-        <a className="button" href="/api/account/export" download>
-          <Download size={16} aria-hidden="true" /> Download my data
-        </a>
+        <DownloadData />
       </section>
 
       <section className="panel settings-danger" aria-labelledby="delete-account">

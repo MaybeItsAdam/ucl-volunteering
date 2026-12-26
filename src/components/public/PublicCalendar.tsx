@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type Ref } from "react";
 import {
   ArrowUp,
   CalendarPlus,
@@ -22,6 +22,7 @@ import { dayLabel, googleAddUrl, hourLabel, timeRange, WEEKDAYS_SHORT, weekRange
 import { dayWindow, eventDaySpan, layoutWeek, peakOverlap, PX_PER_MINUTE, WINDOW_END, WINDOW_START, type DaySegment, type WeekLayout } from "@/components/plan/layout";
 import { groupByDay, societyLabel } from "@/components/whatson/view";
 import type { CommunityEvent, CommunitySociety } from "@/lib/communityEvents";
+import { DEVICE_PLUGIN, hasPlugin, VolSocDevice } from "@/lib/native";
 import { formatMinute, isoWeekday, londonDayKey, londonMinuteOfDay, mondayOf, shiftDayKey, shortDate } from "@/lib/planTime";
 import { matchesQuery } from "./calendarSearch";
 import "./calendar.css";
@@ -75,6 +76,27 @@ function whenLabel(event: CommunityEvent): string {
   const endLabel = endDay === londonDayKey(start) ? formatMinute(londonMinuteOfDay(end)) : `${dayLabel(endDay)} ${formatMinute(londonMinuteOfDay(end))}`;
   return `${day}, ${formatMinute(londonMinuteOfDay(start))}–${endLabel}`;
 }
+
+/**
+ * The phone's own "new event" screen, filled in. If the phone has no calendar
+ * to open, Google Calendar in the browser instead.
+ */
+function addToPhone(event: CommunityEvent, host: string) {
+  const span = eventDaySpan(event);
+  void VolSocDevice.addEvent({
+    title: event.title,
+    start: Date.parse(event.allDay ? `${span.first}T00:00:00Z` : event.startsAt),
+    end: Date.parse(event.allDay ? `${shiftDayKey(span.last, 1)}T00:00:00Z` : event.endsAt),
+    allDay: event.allDay,
+    location: event.location ?? undefined,
+    notes: `Run by ${host}\n\n${event.url}`,
+  }).catch(() => window.open(googleEventUrl(event, host), "_blank", "noopener"));
+}
+
+const subscribeNothing = () => () => {};
+
+/** Whether this is an app build that can open the phone's calendar. Never on the server or the first render. */
+const useCanAddToPhone = () => useSyncExternalStore(subscribeNothing, () => hasPlugin(DEVICE_PLUGIN), () => false);
 
 /** Whether a link only leads back here, so isn't worth a button. */
 const isOwnLink = (url: string) => /\/calendar\?event=/.test(url);
@@ -139,6 +161,7 @@ export function PublicCalendar({
   const [open, setOpen] = useState<CommunityEvent | null>(linked);
   const [filtering, setFiltering] = useState(false);
   const [copied, setCopied] = useState(false);
+  const canAddToPhone = useCanAddToPhone();
   const scroller = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const phoneColumn = useRef<HTMLDivElement>(null);
@@ -646,10 +669,17 @@ export function PublicCalendar({
                   Details and booking
                 </a>
               )}
-              <a className="button" href={googleEventUrl(open, openHost)} target="_blank" rel="noopener noreferrer">
-                <CalendarPlus size={16} aria-hidden="true" />
-                Google Calendar
-              </a>
+              {canAddToPhone ? (
+                <button type="button" className="button" onClick={() => addToPhone(open, openHost)}>
+                  <CalendarPlus size={16} aria-hidden="true" />
+                  Add to calendar
+                </button>
+              ) : (
+                <a className="button" href={googleEventUrl(open, openHost)} target="_blank" rel="noopener noreferrer">
+                  <CalendarPlus size={16} aria-hidden="true" />
+                  Google Calendar
+                </a>
+              )}
               <button type="button" className="button" onClick={copyLink} aria-live="polite">
                 <Link2 size={16} aria-hidden="true" />
                 {copied ? "Copied" : "Copy link"}

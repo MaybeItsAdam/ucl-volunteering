@@ -1,5 +1,6 @@
 "use client";
 
+import { useServerState } from "@/lib/useServerState";
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { CheckCheck, ExternalLink, Plus, Sparkles, Train, Trash2, X } from "lucide-react";
@@ -154,7 +155,7 @@ async function send(url: string, method: string, body?: unknown): Promise<{ entr
 
 /** The committee's list of directory entries: add, edit, mark checked, take down. */
 export function DirectoryAdmin({ initial, today }: { initial: DirectoryEntry[]; today: string }) {
-  const [entries, setEntries] = useState(initial);
+  const [entries, setEntries] = useServerState(initial);
   const [editing, setEditing] = useState<DirectoryEntry | "new" | null>(null);
   const [error, setError] = useState<string | null>(null);
 

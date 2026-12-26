@@ -1,5 +1,6 @@
 "use client";
 
+import { useServerState } from "@/lib/useServerState";
 import { useState, type FormEvent } from "react";
 import { Check, Copy } from "lucide-react";
 
@@ -20,7 +21,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sh
  * and making another.
  */
 export function StaffAccounts({ initial }: { initial: StaffRow[] }) {
-  const [staff, setStaff] = useState(initial);
+  const [staff, setStaff] = useServerState(initial);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

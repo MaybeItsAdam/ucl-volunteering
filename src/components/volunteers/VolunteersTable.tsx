@@ -10,46 +10,18 @@ import {
   RETIRED_INTERESTS,
   isFreeAt,
   labelOf,
-  PERIODS,
   untilLabel,
   weekdayShort,
   type Volunteer,
 } from "@/lib/volunteers";
+import { saveTextFile } from "@/lib/native";
+import { useServerState } from "@/lib/useServerState";
+import { toCsv, toTsv, untilText } from "@/lib/volunteerExport";
 import { FreeTimeHeatmap, type FreeAt } from "./FreeTimeHeatmap";
 import "./volunteers.css";
 
 const ANY = "";
 const commitmentRank = (key: string) => COMMITMENTS.findIndex((c) => c.key === key);
-
-function csvCell(value: string): string {
-  return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
-}
-
-function toCsv(rows: Volunteer[]): string {
-  const head = ["Name", "Email", "Course and year", "How often", "Around until", "Free in the week", "Interests", "Notes", "Signed up"];
-  const lines = rows.map((v) =>
-    [
-      v.name,
-      v.email,
-      v.study ?? "",
-      labelOf(COMMITMENTS, v.commitment),
-      untilText(v),
-      freeSummary(v.free_times).join("; "),
-      v.interests.map((i) => labelOf([...INTERESTS, ...RETIRED_INTERESTS], i)).join("; "),
-      v.notes ?? "",
-      v.created_at.slice(0, 10),
-    ]
-      .map(csvCell)
-      .join(","),
-  );
-  return [head.join(","), ...lines].join("\n");
-}
-
-/** The date they're around until, or the terms they ticked before there was one. */
-function untilText(v: Volunteer): string {
-  if (v.available_until) return untilLabel(v.available_until);
-  return v.periods.map((p) => labelOf(PERIODS, p)).join(", ");
-}
 
 /**
  * The register, filtered down to who fits: how often (at least), still around
@@ -57,7 +29,7 @@ function untilText(v: Volunteer): string {
  * take whoever the filters leave.
  */
 export function VolunteersTable({ initial }: { initial: Volunteer[] }) {
-  const [volunteers, setVolunteers] = useState(initial);
+  const [volunteers, setVolunteers] = useServerState(initial);
   const [query, setQuery] = useState("");
   const [minCommitment, setMinCommitment] = useState(ANY);
   const [onDate, setOnDate] = useState(ANY);
@@ -65,6 +37,7 @@ export function VolunteersTable({ initial }: { initial: Volunteer[] }) {
   const [interest, setInterest] = useState(ANY);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [exported, setExported] = useState<string | null>(null);
 
   // Everything but the half-hour: what the heatmap counts, so picking a time doesn't redraw it.
   const matching = useMemo(() => {
@@ -92,13 +65,24 @@ export function VolunteersTable({ initial }: { initial: Volunteer[] }) {
     }
   }
 
-  function download() {
-    const url = URL.createObjectURL(new Blob([toCsv(shown)], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `volunteers-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+  async function download() {
+    setError(null);
+    setExported(null);
+    try {
+      const result = await saveTextFile({
+        name: `volunteers-${new Date().toISOString().slice(0, 10)}.csv`,
+        type: "text/csv",
+        text: toCsv(shown),
+        clipboard: toTsv(shown),
+      });
+      if (result === "copied") {
+        setExported(
+          `This version of the app can't save files, so ${shown.length === 1 ? "the one row is" : `all ${shown.length} rows are`} on your clipboard. Paste into a spreadsheet`,
+        );
+      }
+    } catch {
+      setError("Couldn't export here. Sign in at uclvolunteering.org in your browser and download the CSV there");
+    }
   }
 
   async function remove(v: Volunteer) {
@@ -179,6 +163,12 @@ export function VolunteersTable({ initial }: { initial: Volunteer[] }) {
           </button>
         </div>
       </div>
+
+      {exported && (
+        <div className="notice info" role="status">
+          <strong>{exported}</strong>
+        </div>
+      )}
 
       {error && (
         <div className="notice bad" role="alert">

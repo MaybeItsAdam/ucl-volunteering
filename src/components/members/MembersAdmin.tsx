@@ -1,5 +1,6 @@
 "use client";
 
+import { useServerState } from "@/lib/useServerState";
 import { useEffect, useMemo, useState } from "react";
 import { Lock, Search, X } from "lucide-react";
 import {
@@ -54,7 +55,7 @@ export function MembersAdmin({
   initialMembers: MemberRow[];
   viewer: RoleActor;
 }) {
-  const [members, setMembers] = useState(initialMembers);
+  const [members, setMembers] = useServerState(initialMembers);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<MemberFilter>("all");
   const [busyId, setBusyId] = useState<string | null>(null);

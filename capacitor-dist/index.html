@@ -106,6 +106,9 @@
         }
 
         $("retry").addEventListener("click", go);
+        // Android: without a listener, Back would go back to the page that failed.
+        var app = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (app && app.addListener) app.addListener("backButton", function () { app.minimizeApp(); });
         window.addEventListener("online", function () { render(); setTimeout(go, 600); });
         window.addEventListener("offline", render);
         document.addEventListener("visibilitychange", function () { if (!document.hidden) probe(); });

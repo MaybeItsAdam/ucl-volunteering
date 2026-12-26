@@ -15,6 +15,9 @@
 			</array>
 		</dict>
 	</array>
+	<!-- "Add to calendar": iOS 16 and earlier ask before showing the new-event sheet. -->
+	<key>NSCalendarsUsageDescription</key>
+	<string>VolSoc opens a new event, filled in, when you tap Add to calendar.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDevelopmentRegion</key>

@@ -8,15 +8,22 @@ export const metadata: Metadata = { title: "Volunteers" };
 
 /** Everyone on the register, newest first, or null when it couldn't be read. */
 async function loadVolunteers(): Promise<Volunteer[] | null> {
-  const { data, error } = await getSupabaseAdmin()
-    .from("volunteers")
-    .select(VOLUNTEER_COLUMNS)
-    .order("created_at", { ascending: false });
-  if (error) {
-    console.error(`[volunteers] couldn't load the register: ${error.message}`);
-    return null;
+  const all: Volunteer[] = [];
+  // The database hands out at most so many rows a request, so keep asking until all are here.
+  for (;;) {
+    const { data, error, count } = await getSupabaseAdmin()
+      .from("volunteers")
+      .select(VOLUNTEER_COLUMNS, { count: "exact" })
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(all.length, all.length + 999);
+    if (error) {
+      console.error(`[volunteers] couldn't load the register: ${error.message}`);
+      return null;
+    }
+    all.push(...(data as unknown as Volunteer[]));
+    if (!data.length || all.length >= (count ?? 0)) return all;
   }
-  return data as unknown as Volunteer[];
 }
 
 export default async function VolunteersPage() {
