@@ -33,4 +33,12 @@ describe("volunteer export", () => {
     expect(row.split("\t")).toHaveLength(head.split("\t").length);
     expect(row).toContain("one two three");
   });
+
+  it("never hands a spreadsheet a formula", () => {
+    for (const note of ['=HYPERLINK("http://x.example","Hi")', "+44 7700 900000", "-1", "@SUM(A1)", "\t=1+1"]) {
+      expect(toCsv([volunteer(1, note)])).toMatch(/,"?'\s*[=+\-@]/);
+      expect(toTsv([volunteer(1, note)])).toMatch(/\t'\s*[=+\-@]/);
+    }
+    expect(toCsv([volunteer(1, "Free 9-5, a@b.org")])).not.toContain("'");
+  });
 });
