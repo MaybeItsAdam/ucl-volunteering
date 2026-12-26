@@ -61,6 +61,11 @@
 .tt-detail .button { justify-self: start; margin-top: 4px; }
 .tt-detail-close { position: absolute; top: 8px; right: 8px; }
 
+/* Dark mode: the dark map's labels are too faint as served, and the picture-tile fallback only comes light.
+   Only the map is filtered, never the pins or popups. */
+[data-tiles="dark"] .leaflet-gl-layer canvas { filter: brightness(1.6); }
+[data-tiles="dark"] .leaflet-tile { filter: invert(1) hue-rotate(180deg) saturate(0.35) contrast(0.9); }
+
 /* Pins and popups. */
 .tt-pin-wrap { background: none; border: 0; }
 .tt-pin {

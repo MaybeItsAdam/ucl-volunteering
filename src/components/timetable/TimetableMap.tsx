@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LayerGroup, Map as LeafletMap, Marker } from "leaflet";
 import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
 import type { Point } from "@/lib/placeKey";
 
 /** One thing listed in a pin's popup. */
@@ -27,11 +28,16 @@ export interface PinGroup {
 // UCL's main quad: where the map starts when nothing is pinned yet.
 const UCL: [number, number] = [51.5246, -0.134];
 
-const TILES = {
-  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+// OpenFreeMap: free vector maps that need no key. The credit is the one it asks for.
+const styleUrl = (dark: boolean) => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
+const OSM_CREDIT = '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+const ATTRIBUTION = `<a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">&copy; OpenMapTiles</a> Data from ${OSM_CREDIT}`;
+
+// The vector map draws with WebGL; without it, OpenStreetMap's own picture tiles.
+const hasWebGL = () => {
+  const canvas = document.createElement("canvas");
+  return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
 };
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
 const isDark = () =>
   document.documentElement.dataset.theme === "dark" ||
@@ -87,17 +93,23 @@ export function TimetableMap({
   useEffect(() => {
     let cancelled = false;
     let observer: MutationObserver | null = null;
-    void import("leaflet").then((L) => {
+    void Promise.all([import("leaflet"), import("@maplibre/maplibre-gl-leaflet")]).then(([L, { maplibreGL }]) => {
       if (cancelled || !box.current) return;
       lib.current = L;
-      const m = L.map(box.current, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView(UCL, 13);
-      let tiles = L.tileLayer(isDark() ? TILES.dark : TILES.light, { attribution: ATTRIBUTION, maxZoom: 19, subdomains: "abcd" }).addTo(m);
+      const el = box.current;
+      const m = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, minZoom: 2, maxZoom: 19 }).setView(UCL, 13);
+      let dark = isDark();
+      el.dataset.tiles = dark ? "dark" : "light";
+      const vector = hasWebGL()
+        ? maplibreGL({ style: styleUrl(dark), attributionControl: { customAttribution: ATTRIBUTION } }).addTo(m)
+        : null;
+      if (!vector) L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: `&copy; ${OSM_CREDIT}`, maxZoom: 19 }).addTo(m);
       // Follow the site's light/dark switch.
       observer = new MutationObserver(() => {
-        const url = isDark() ? TILES.dark : TILES.light;
-        if ((tiles as unknown as { _url: string })._url === url) return;
-        tiles.remove();
-        tiles = L.tileLayer(url, { attribution: ATTRIBUTION, maxZoom: 19, subdomains: "abcd" }).addTo(m);
+        if (isDark() === dark) return;
+        dark = isDark();
+        el.dataset.tiles = dark ? "dark" : "light";
+        vector?.getMaplibreMap().setStyle(styleUrl(dark));
       });
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
       layer.current = L.layerGroup().addTo(m);
