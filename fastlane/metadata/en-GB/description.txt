@@ -1,27 +1,22 @@
-Find your next Volunteering session at UCL, all in one place
-
-The UCL Volunteering Society (VolSoc) app brings together Volunteering events from societies across UCL, so you can see what's on, pick something that fits your week and turn up
+Find volunteering at UCL. This is the app of the UCL Volunteering Society (VolSoc), a student society, with a calendar of volunteering events and our volunteer list.
 
 WHAT'S ON
-A week view and a list of upcoming Volunteering events from VolSoc, UCL Student Social Impact and UCL's social impact societies, like Street Aid, Red Cross and Student Action for Refugees
-Filter by society, open an event for its time, place and sign-up link, and add it to your own calendar
-Subscribe to the whole feed so new events turn up in the calendar app you already use
+• A calendar of volunteering events from VolSoc and other UCL societies, by week, day, list or map
+• Open an event for its time, place and sign-up link
+• Subscribe to the calendar so new events appear in your own calendar app
 
-VOLUNTEER WITH US
-Put your name on VolSoc's volunteer list with your UCL login
-Tell us how often you can help, when in the year and when in a typical week you're free, and what you'd like to do, from food rescue and outreach to gardening, tutoring and befriending
-Come back and change your answers any time, or take yourself off the list
+JOIN THE VOLUNTEER LIST
+• Sign in with your UCL account
+• Tell us how often you can help, when you are free and what you would like to do
+• Change your answers or take yourself off the list at any time
 
 ZERO FOOD WASTE
-Shift leaders log what they collected straight after a shift: the date, the outlet and a count of each kind of food
-No sign-in needed, and each entry goes straight to the team's tracking sheet
+Volunteers on a food waste shift can log what they collected: the date, the outlet and how much of each kind of food.
 
 FOR THE COMMITTEE
-Signed-in VolSoc committee members also get the planning portal: the shared event plan, committee availability and the volunteer list
-What you see depends on your role in the society
+Signed-in committee members get the planning tools and the volunteer list.
 
-SIGN IN WITH UCL
-Signing in uses your UCL account through Adam's Campus Toolbox, so VolSoc never sees your password
-You only need to sign in to join the volunteer list or to use the committee tools; the calendar and Zero Food Waste log are open to everyone
+YOUR PRIVACY
+The calendar and its map need no account. There are no adverts, analytics or tracking. Signing in uses your UCL account through Adam's Campus Toolbox, so VolSoc never sees your password.
 
-Made by students, for Volunteering at UCL
+VolSoc is a student society at University College London. This is not an official UCL app.
