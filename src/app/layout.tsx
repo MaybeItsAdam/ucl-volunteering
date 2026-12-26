@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { League_Spartan, Work_Sans } from "next/font/google";
+import { NativeShell } from "@/components/native/NativeShell";
 import { NativeAuthBridge } from "@/components/NativeAuthBridge";
 import { NativePushBridge } from "@/components/NativePushBridge";
 import { NativeSystemBars } from "@/components/NativeSystemBars";
 import { OfflineBanner } from "@/components/OfflineBanner";
+import { APP_MARK_SCRIPT } from "@/lib/appMark";
 import { IS_PREVIEW, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
+import "./native.css";
 
 // The VolSoc brand faces: League Spartan for headlines and titles, Work Sans
 // (medium by default) for everything else. Exposed as CSS variables for the CSS.
@@ -49,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-GB" data-theme="light" className={`${leagueSpartan.variable} ${workSans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: APP_MARK_SCRIPT }} />
       </head>
       <body>
         {children}
@@ -56,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <NativePushBridge />
         <NativeSystemBars />
         <OfflineBanner />
+        <NativeShell />
       </body>
     </html>
   );

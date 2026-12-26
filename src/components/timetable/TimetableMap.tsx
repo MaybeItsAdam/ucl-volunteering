@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LayerGroup, Map as LeafletMap, Marker } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { openLayer } from "@/lib/layers";
 import type { Point } from "@/lib/placeKey";
 
 /** One thing listed in a pin's popup. */
@@ -93,6 +94,7 @@ export function TimetableMap({
   useEffect(() => {
     let cancelled = false;
     let observer: MutationObserver | null = null;
+    let closeLayer: (() => void) | null = null;
     void Promise.all([import("leaflet"), import("@maplibre/maplibre-gl-leaflet")]).then(([L, { maplibreGL }]) => {
       if (cancelled || !box.current) return;
       lib.current = L;
@@ -112,6 +114,12 @@ export function TimetableMap({
         vector?.getMaplibreMap().setStyle(styleUrl(dark));
       });
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      // Back closes an open popup first.
+      m.on("popupopen", () => {
+        closeLayer?.();
+        closeLayer = openLayer(() => m.closePopup());
+      });
+      m.on("popupclose", () => closeLayer?.());
       layer.current = L.layerGroup().addTo(m);
       map.current = m;
       // Leaflet measures its box once; a sticky sidebar settles after first paint.
@@ -121,6 +129,7 @@ export function TimetableMap({
     return () => {
       cancelled = true;
       observer?.disconnect();
+      closeLayer?.();
       map.current?.remove();
       map.current = null;
     };

@@ -1,5 +1,6 @@
 "use client";
 
+import { useBackLayer } from "@/lib/layers";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { ChevronDown, ChevronUp, Minus, Pencil, Plus, X } from "lucide-react";
 import { Sheet } from "@/components/Sheet";
@@ -178,6 +179,7 @@ function OutletInput({ value, onChange }: { value: string; onChange: (next: stri
   }, [value]);
   const exact = OUTLETS.some((o) => fold(o) === fold(value));
   const shown = open && matches.length > 0 && !(exact && matches.length === 1);
+  useBackLayer(shown, () => setOpen(false));
 
   function pick(outlet: string) {
     onChange(outlet);

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, Compass, HandHeart, LayoutDashboard, LogIn, MapPinned, Sprout } from "lucide-react";
+import { inApp } from "@/lib/native";
 
 /**
  * `short` is the phone's tab bar label. `wideOnly` links sit in the wide top
@@ -26,13 +27,25 @@ const SIGN_IN_LINK = { href: "/auth/signin", label: "Sign in", short: "Sign in",
  * dashboard once a committee member is signed in.
  */
 export function PublicNav({ committee = false, signedIn = false }: { committee?: boolean; signedIn?: boolean }) {
-  const pathname = usePathname();
+  const path = usePathname();
+  // The saved copy of the calendar, shown without a connection, is the calendar.
+  const pathname = path === "/offline" ? "/calendar" : path;
   const last = committee ? [COMMITTEE_LINK] : signedIn ? [] : [SIGN_IN_LINK];
   const links = [...PUBLIC_LINKS.filter((l) => !("wideOnly" in l)), ...last];
   return (
     <nav className="pub-nav" aria-label="Pages">
       {links.map(({ href, label, short, icon: Icon }) => (
-        <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+        <Link
+          key={href}
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={(event) => {
+            // As in any app, the tab you're on takes you back to the top of it.
+            if (path !== href || !inApp()) return;
+            event.preventDefault();
+            window.scrollTo({ top: 0 });
+          }}
+        >
           <span className="pub-nav-icon" aria-hidden="true">
             <Icon size={20} />
           </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useBackLayer } from "@/lib/layers";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
@@ -89,6 +90,7 @@ export function Timetable({
   const [monday, setMonday] = useState(thisMonday);
   const [filter, setFilter] = useState<TimetableFilter>(NO_FILTER);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  useBackLayer(selectedId !== null, () => setSelectedId(null));
   const [phoneView, setPhoneView] = useState<"day" | "map">("day");
   const [phoneDay, setPhoneDay] = useState(() => Math.max(0, Math.round((asDate(today).getTime() - asDate(thisMonday).getTime()) / 86_400_000)));
   const set = (patch: Partial<TimetableFilter>) => setFilter((f) => ({ ...f, ...patch }));

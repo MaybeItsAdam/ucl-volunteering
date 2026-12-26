@@ -1,5 +1,6 @@
 "use client";
 
+import { useBackLayer } from "@/lib/layers";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, LogOut, Settings } from "lucide-react";
@@ -10,6 +11,7 @@ import { SignInButton } from "@/components/SignInButton";
 /** The top bar's account menu: who you are, Settings, and sign out. */
 export function AccountButton({ member }: { member: Member | null }) {
   const [open, setOpen] = useState(false);
+  useBackLayer(open, () => setOpen(false));
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

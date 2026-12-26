@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode, type TouchEvent } from "react";
+import { openLayer } from "@/lib/layers";
 
 /** Past this much of a downward drag, letting go closes the sheet. */
 const DISMISS_DISTANCE = 96;
@@ -67,6 +68,7 @@ export function Sheet({
   useEffect(() => {
     const self = {};
     openSheets.push(self);
+    const closeLayer = openLayer(() => close.current());
     lockPage();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && openSheets.at(-1) === self) close.current();
@@ -75,6 +77,7 @@ export function Sheet({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       openSheets.splice(openSheets.indexOf(self), 1);
+      closeLayer();
       unlockPage();
     };
   }, []);
