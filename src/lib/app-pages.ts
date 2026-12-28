@@ -1,6 +1,6 @@
 import { can, type AccessProfile } from "@/lib/access";
 
-export type AppPage = "my_tasks" | "calendar" | "planner" | "directory" | "volunteers" | "whats_on" | "members" | "settings";
+export type AppPage = "my_tasks" | "calendar" | "planner" | "directory" | "volunteers" | "responses" | "whats_on" | "members" | "settings";
 
 export const APP_PAGE_HREFS: Record<AppPage, string> = {
   my_tasks: "/portal/my-tasks",
@@ -8,6 +8,7 @@ export const APP_PAGE_HREFS: Record<AppPage, string> = {
   planner: "/portal/planner",
   directory: "/portal/directory",
   volunteers: "/portal/volunteers",
+  responses: "/portal/responses",
   whats_on: "/portal/whats-on",
   members: "/portal/members",
   settings: "/account",
@@ -20,7 +21,7 @@ export const APP_PAGE_HREFS: Record<AppPage, string> = {
  */
 export function availablePages(profile: AccessProfile | null): AppPage[] {
   const pages: AppPage[] = [];
-  if (can(profile, "view_plan")) pages.push("my_tasks", "calendar", "planner", "directory", "volunteers");
+  if (can(profile, "view_plan")) pages.push("my_tasks", "calendar", "planner", "directory", "volunteers", "responses");
   if (can(profile, "view_whats_on")) pages.push("whats_on");
   if (can(profile, "manage_members")) pages.push("members");
   pages.push("settings");

@@ -51,8 +51,9 @@ async function rows(table: string, columns: string, column: string, memberId: st
 /** Everything held about the member, as one JSON document. */
 export async function exportAccount(member: Member): Promise<Record<string, unknown>> {
   const id = member.id;
-  const [volunteer, availability, responses, calendars, timetable, tasks, phones, activity] = await Promise.all([
+  const [volunteer, applications, availability, responses, calendars, timetable, tasks, phones, activity] = await Promise.all([
     rows("volunteers", "name,email,study,commitment,periods,slots,interests,free_times,available_until,notes,created_at,updated_at", "member_id", id),
+    rows("form_submissions", "form,answers,created_at", "member_id", id),
     rows("availability_blocks", "weekday,start_minute,end_minute,note,created_at", "member_id", id),
     rows("event_responses", "event_id,response,updated_at", "member_id", id),
     rows("calendar_links", "kind,label,last_fetched_at,last_status,block_count,created_at", "member_id", id),
@@ -74,6 +75,7 @@ export async function exportAccount(member: Member): Promise<Record<string, unkn
       last_seen_at: member.last_seen_at,
     },
     volunteer_sign_up: volunteer[0] ?? null,
+    committee_applications: applications,
     weekly_unavailability: availability,
     event_responses: responses,
     linked_calendars: calendars,

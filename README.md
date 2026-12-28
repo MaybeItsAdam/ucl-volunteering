@@ -121,6 +121,12 @@ Events typed into the app are `volsoc` rows and fully editable.
   none), which lands back on the form; signing up again updates your answers,
   and you can take yourself off. The committee reads it on the portal's
   Volunteers tab (filter, CSV, copy emails).
+- `/forms`: the society's forms (committee application, project or
+  partnership, feedback, welfare concern), in place of its Google Forms.
+  Questions live in `src/lib/forms.ts`. Only the application needs a sign-in.
+  Read on the portal's Responses page: the committee sees proposals and
+  feedback; applications and welfare concerns are for principals and admins.
+  Nothing is emailed when one arrives.
 - `/zero-food-waste`: no sign-in. Shift leaders log what they collected; each
   log is a new row in the Zero Food Waste sheet via
   `apps-script/zero-food-waste`. Shows any food CH&Co staff have said is ready.

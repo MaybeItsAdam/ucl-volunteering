@@ -8,6 +8,8 @@ export function isDetail(path: string): boolean {
   return (
     path === "/timetable" ||
     path === "/privacy" ||
+    path === "/forms" ||
+    path.startsWith("/forms/") ||
     path.startsWith("/opportunities/") ||
     path.startsWith("/portal/calendar/events/")
   );
@@ -23,6 +25,7 @@ export function parentOf(path: string, portalHome: string | null = null): string
   // /offline is the saved copy of the calendar.
   if (path === "/calendar" || path === "/offline") return null;
   if (path.startsWith("/opportunities/")) return "/opportunities";
+  if (path.startsWith("/forms/")) return "/forms";
   if (path.startsWith("/portal/calendar/")) return "/portal/calendar";
   if (path.startsWith("/portal/planner/")) return "/portal/planner";
   const signedInScreen = path === "/account" || path.startsWith("/portal/");

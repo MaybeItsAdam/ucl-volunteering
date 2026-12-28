@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import { ReviewerTap } from "@/components/public/ReviewerTap";
@@ -55,6 +56,9 @@ export default async function VolunteerPage() {
           </a>
         </div>
       )}
+      <p>
+        <Link href="/forms">Join the committee, propose a project or send feedback</Link>
+      </p>
     </section>
   );
 }

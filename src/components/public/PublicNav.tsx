@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Compass, HandHeart, LayoutDashboard, LogIn, MapPinned, Sprout } from "lucide-react";
+import { CalendarDays, Compass, FilePen, HandHeart, LayoutDashboard, LogIn, MapPinned, Sprout } from "lucide-react";
 import { inApp } from "@/lib/native";
 
 /**
@@ -16,6 +16,7 @@ export const PUBLIC_LINKS = [
   { href: "/opportunities", label: "Volunteer in London", short: "Explore", icon: Compass },
   { href: "/volunteer", label: "Volunteer", short: "Volunteer", icon: HandHeart },
   { href: "/zero-food-waste", label: "Zero Food Waste", short: "Food waste", icon: Sprout },
+  { href: "/forms", label: "Forms", short: "Forms", icon: FilePen, wideOnly: true },
 ] as const;
 
 const COMMITTEE_LINK = { href: "/portal", label: "Committee", short: "Committee", icon: LayoutDashboard } as const;

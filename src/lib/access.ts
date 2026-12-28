@@ -7,7 +7,7 @@ export const GOVERNANCE_LABELS: Record<GovernanceRole, string> = {
   committee: "Committee",
 };
 
-export type Capability = "view_whats_on" | "view_plan" | "edit_plan" | "manage_members" | "trigger_sync";
+export type Capability = "view_whats_on" | "view_plan" | "edit_plan" | "manage_members" | "view_private_forms" | "trigger_sync";
 
 /** Everything access depends on. A role of null is signed in but not on the committee. */
 export interface AccessProfile {
@@ -21,7 +21,7 @@ export function isGovernanceRole(value: unknown): value is GovernanceRole {
 /**
  * Anyone signed in sees What's on. The committee plans together: anyone with a
  * role can see and change the plan and run a sync. Who is on the committee is
- * the principals' call.
+ * the principals' call, and only they read welfare concerns and applications.
  */
 export function can(profile: AccessProfile | null, capability: Capability): boolean {
   const role = profile?.governanceRole ?? null;
@@ -33,6 +33,7 @@ export function can(profile: AccessProfile | null, capability: Capability): bool
     case "trigger_sync":
       return role !== null;
     case "manage_members":
+    case "view_private_forms":
       return role === "principal" || role === "admin";
   }
 }

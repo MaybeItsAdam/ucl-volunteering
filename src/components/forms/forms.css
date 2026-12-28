@@ -1,0 +1,38 @@
+/* The society's forms and the committee's Responses page. Prefixed frm-. */
+.frm { display: grid; gap: 18px; }
+.frm fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 4px; }
+.frm .field { margin: 0; gap: 6px; }
+/* Questions are sentences: set them as text, not as small capitals. */
+.frm .field > label, .frm legend { padding: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.4; }
+.frm legend { margin-bottom: 6px; }
+.frm textarea { min-height: 112px; }
+.frm-optional { font-weight: 400; color: var(--muted); }
+.frm-option { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
+.frm-option input { flex: none; width: 18px; height: 18px; margin: 0; }
+.frm-notice { margin: 0; font-size: 14px; }
+.frm > .button { justify-self: start; min-width: 160px; min-height: 48px; }
+@media (max-width: 768px) { .frm > .button { justify-self: stretch; } }
+
+.frm-list { list-style: none; margin: 0; padding: 0; }
+.frm-list li + li { border-top: 1px solid var(--line); }
+.frm-list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-weight: 600; text-decoration: none; }
+.frm-list a:hover { text-decoration: underline; }
+.frm-back { display: inline-flex; align-items: center; min-height: 48px; }
+
+.frm-tabs { display: flex; flex-wrap: wrap; column-gap: 20px; border-bottom: 1px solid var(--line); }
+.frm-tabs a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-bottom: -1px;
+  border-bottom: 2px solid transparent; color: var(--muted); font-weight: 600; white-space: nowrap; text-decoration: none;
+}
+.frm-tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--primary); }
+.frm-responses { list-style: none; margin: 0; padding: 0; }
+.frm-responses > li { display: grid; gap: 10px; padding: 16px 0; }
+.frm-responses > li + li { border-top: 1px solid var(--line); }
+.frm-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0; font-size: 13px; color: var(--muted); }
+.frm-meta strong { color: var(--ink); }
+.frm-answers { display: grid; gap: 8px; margin: 0; }
+.frm-answers dt { font-size: 13px; color: var(--muted); }
+.frm-answers dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.frm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.frm-actions .button { min-height: 40px; }
+@media (max-width: 768px) { .frm-actions .button { min-height: 48px; } }

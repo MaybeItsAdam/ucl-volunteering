@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { listDirectory } from "@/lib/directoryStore";
+import { FORMS } from "@/lib/forms";
 import { SITE_URL } from "@/lib/seo";
 
 // New places to volunteer show up within the hour.
@@ -18,7 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/opportunities`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/timetable`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/volunteer`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/privacy`, lastModified: "2026-11-07", changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/forms`, changeFrequency: "monthly", priority: 0.6 },
+    ...FORMS.map((f) => ({ url: `${SITE_URL}/forms/${f.key}`, changeFrequency: "monthly" as const, priority: 0.5 })),
+    { url: `${SITE_URL}/privacy`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.3 },
   ];
   try {
     const entries = await listDirectory({ activeOnly: true });
