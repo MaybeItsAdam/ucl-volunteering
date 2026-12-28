@@ -31,3 +31,10 @@
 .vol-heat-cell:hover { outline: 1px solid var(--ink); outline-offset: -1px; }
 .vol-heat-cell[aria-selected="true"] { outline: 2px solid var(--primary); outline-offset: -2px; position: relative; z-index: 1; }
 .vol-heat-cell:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+@media (max-width: 768px) {
+  /* Search and "how often" get a row each; the date and interest share one. */
+  .vol-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vol-filters .input { width: 100%; min-width: 0; }
+  .vol-filters .vol-search, .vol-filters select:first-of-type { grid-column: 1 / -1; }
+}

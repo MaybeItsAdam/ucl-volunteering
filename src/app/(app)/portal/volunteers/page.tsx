@@ -39,9 +39,7 @@ export default async function VolunteersPage() {
         <h1>Volunteers</h1>
       </header>
       <p className="vol-intro muted small">
-        Students who signed up at <a href={`${appUrl}/volunteer`}>{appUrl.replace(/^https?:\/\//, "")}/volunteer</a>, with
-        how often they can help, when they&apos;re free and what they&apos;d like to do — filter to find who to ask, then
-        copy their emails
+        Sign-ups come from <a href={`${appUrl}/volunteer`}>{appUrl.replace(/^https?:\/\//, "")}/volunteer</a>
       </p>
       {!configured ? (
         <div className="panel">

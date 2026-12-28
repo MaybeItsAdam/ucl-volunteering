@@ -3,8 +3,9 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, BookUser, CalendarRange, CircleCheckBig, HeartHandshake, ListChecks, Settings, Users } from "lucide-react";
-import { APP_PAGE_HREFS, type AppPage } from "@/lib/app-pages";
+import { BookOpen, BookUser, CalendarRange, CircleCheckBig, Ellipsis, HeartHandshake, ListChecks, Settings, Users } from "lucide-react";
+import { Sheet } from "@/components/Sheet";
+import { APP_PAGE_HREFS, phoneTabs, type AppPage } from "@/lib/app-pages";
 
 export const PAGE_META: Record<AppPage, { label: string; icon: typeof Users }> = {
   my_tasks: { label: "My tasks", icon: CircleCheckBig },
@@ -63,34 +64,80 @@ export function AppNavProvider({ pages, children }: { pages: AppPage[]; children
 export function AppTabs() {
   const pathname = usePathname();
   const { pages, active, go } = useAppNav();
+  const [moreOpen, setMoreOpen] = useState(false);
   if (pages.length < 2) return null;
+  const { tabs, more } = phoneTabs(pages);
 
   return (
-    <nav className="app-tabs" aria-label="Sections">
-      {pages.map((page) => {
-        const { label, icon: Icon } = PAGE_META[page];
-        const href = APP_PAGE_HREFS[page];
-        return (
-          <Link
-            key={page}
-            href={href}
-            className={page === active ? "active" : undefined}
-            aria-current={page === active ? "page" : undefined}
-            onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              // Tapping the current tab again takes you back to the top of it.
-              if (page === active && pathname === href) window.scrollTo({ top: 0 });
-              else go(page);
-            }}
+    <>
+      <nav className="app-tabs" aria-label="Sections">
+        {tabs.map((page) => {
+          const { label, icon: Icon } = PAGE_META[page];
+          const href = APP_PAGE_HREFS[page];
+          return (
+            <Link
+              key={page}
+              href={href}
+              className={page === active ? "active" : undefined}
+              aria-current={page === active ? "page" : undefined}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                // Tapping the current tab again takes you back to the top of it.
+                if (page === active && pathname === href) window.scrollTo({ top: 0 });
+                else go(page);
+              }}
+            >
+              <span className="app-tab-icon">
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              <span className="app-tab-label">{label}</span>
+            </Link>
+          );
+        })}
+        {more.length > 0 && (
+          <button
+            type="button"
+            className={more.includes(active) ? "active" : undefined}
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+            onClick={() => setMoreOpen(true)}
           >
             <span className="app-tab-icon">
-              <Icon size={18} aria-hidden="true" />
+              <Ellipsis size={18} aria-hidden="true" />
             </span>
-            <span className="app-tab-label">{label}</span>
-          </Link>
-        );
-      })}
-    </nav>
+            <span className="app-tab-label">More</span>
+          </button>
+        )}
+      </nav>
+      {/* Outside the bar, so the sheet takes neither its styles nor its stacking order. */}
+      {moreOpen && (
+        <Sheet onClose={() => setMoreOpen(false)} labelledBy="app-more-title">
+          <h3 id="app-more-title">More</h3>
+          <ul className="app-more">
+            {more.map((page) => {
+              const { label, icon: Icon } = PAGE_META[page];
+              return (
+                <li key={page}>
+                  <Link
+                    href={APP_PAGE_HREFS[page]}
+                    aria-current={page === active ? "page" : undefined}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      setMoreOpen(false);
+                      go(page);
+                    }}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Sheet>
+      )}
+    </>
   );
 }

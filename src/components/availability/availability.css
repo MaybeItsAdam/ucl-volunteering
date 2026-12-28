@@ -42,7 +42,7 @@
 }
 .avail-row { display: grid; grid-template-columns: var(--avail-template); }
 .avail-row-head {
-  position: sticky; top: calc(56px + var(--safe-top)); z-index: 2;
+  position: sticky; top: calc(56px + var(--bar-extra, 0px) + var(--safe-top)); z-index: 2;
   background: var(--raised); border-bottom: 1px solid var(--line);
 }
 .avail-dayhead { padding: 10px 6px 8px; text-align: center; }
@@ -146,7 +146,7 @@
 }
 .avail-committee-main { min-width: 0; padding-top: 0; }
 .avail-side {
-  position: sticky; top: calc(56px + var(--safe-top) + 12px);
+  position: sticky; top: calc(56px + var(--bar-extra, 0px) + var(--safe-top) + 12px);
   display: grid; gap: 0; border-left: 1px solid var(--line); align-self: stretch;
 }
 .avail-side > * { padding: 14px 16px; }

@@ -80,7 +80,7 @@
   isolation: isolate;
   overflow: auto; overscroll-behavior-x: contain;
   /* The rest of the screen under the site's bar and this one. */
-  height: max(420px, calc(100dvh - 56px - 12px - 44px - 10px - 12px));
+  height: max(420px, calc(100dvh - 56px - var(--bar-extra, 0px) - 12px - 44px - 10px - 12px));
   border: 1px solid var(--line); border-radius: var(--radius-card);
   background: var(--raised);
   scroll-padding-left: var(--cal-gutter);
