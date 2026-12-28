@@ -131,7 +131,13 @@ export const FORMS: readonly SiteForm[] = [
 export const MAX_LENGTH: Record<"text" | "paragraph" | "url", number> = { text: 200, paragraph: 4000, url: 500 };
 
 /** Sends one form takes in an hour, from everybody: a ceiling on a script filling the table. */
-export const HOURLY_LIMIT = 40;
+export const HOURLY_LIMIT = 200;
+
+/** Sends one sender gets per form per clock hour. */
+export const SENDER_HOURLY_LIMIT = 10;
+
+/** Hidden field name left blank by people; non-empty values are silently dropped. */
+export const HONEYPOT_KEY = "hp_check";
 
 export type Answers = Record<string, string | string[]>;
 

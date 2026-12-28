@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { readJson } from "@/app/api/plan/http";
-import { findForm, HOURLY_LIMIT, parseAnswers } from "@/lib/forms";
+import { findForm, HONEYPOT_KEY, HOURLY_LIMIT, parseAnswers, SENDER_HOURLY_LIMIT } from "@/lib/forms";
+import { formSenderKey } from "@/lib/formThrottle";
 import { getCurrentMember } from "@/lib/session";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 
 /**
  * One of the forms at /forms being sent. Only a form that takes a sign-in
- * records who sent it. `website` is a field people never see: a bot that
- * fills it gets a convincing yes and nothing is written.
+ * records who sent it. `HONEYPOT_KEY` is a hidden field people never see: a bot
+ * that fills it gets a convincing yes and nothing is written.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ form: string }> }) {
   const form = findForm((await params).form);
@@ -19,7 +20,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ for
 
   const { body, error } = await readJson(request);
   if (error) return error;
-  if ((body as { website?: unknown } | null)?.website) return NextResponse.json({ ok: true });
+  if (body && typeof body === "object" && !Array.isArray(body) && (body as Record<string, unknown>)[HONEYPOT_KEY]) {
+    console.warn(`[forms] honeypot filled for ${form.key}`);
+    return NextResponse.json({ ok: true });
+  }
 
   const parsed = parseAnswers(form, body);
   if (!parsed.value) return NextResponse.json({ error: parsed.error }, { status: 400 });
@@ -41,6 +45,24 @@ export async function POST(request: Request, { params }: { params: Promise<{ for
       { error: "This form is very busy. Try again in an hour, or email support@uclvolunteering.org" },
       { status: 429 },
     );
+  }
+
+  const senderKey = formSenderKey(form, request.headers, member?.id ?? null);
+  if (senderKey) {
+    const { data: allowed, error: throttleError } = await db.rpc("take_form_slot", {
+      p_sender: senderKey,
+      p_limit: SENDER_HOURLY_LIMIT,
+    });
+    if (throttleError) {
+      console.error(`[forms] couldn't throttle ${form.key}: ${throttleError.message}`);
+      return failed();
+    }
+    if (allowed !== true) {
+      return NextResponse.json(
+        { error: "You've sent a lot of these. Try again in an hour, or email support@uclvolunteering.org" },
+        { status: 429 },
+      );
+    }
   }
 
   const { error: dbError } = await db

@@ -41,6 +41,12 @@ export default function PrivacyPage() {
         principals and site admins read applications and welfare concerns, which may include sensitive information you
         choose to tell us. We keep responses until they are no longer needed; email us to have yours deleted
       </p>
+      <p>
+        To stop flooding, we temporarily keep a scrambled code made from your network address (or your account, for
+        committee applications) and a count for the hour. It&apos;s used only for that, isn&apos;t stored with your
+        answers — so feedback and welfare concerns stay anonymous — and is deleted once the hour is over, the next time
+        a form is sent
+      </p>
 
       <h2>When you sign in</h2>
       <ul>

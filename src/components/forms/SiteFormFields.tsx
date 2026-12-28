@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MAX_LENGTH, type Answers, type FormField, type SiteForm } from "@/lib/forms";
+import { HONEYPOT_KEY, MAX_LENGTH, type Answers, type FormField, type SiteForm } from "@/lib/forms";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind: "error"; message: string };
 
@@ -76,7 +76,7 @@ function Field({ field, value, onChange }: { field: FormField; value: Answers[st
 /** Any of the forms in lib/forms.ts, and the thank-you once it's sent. */
 export function SiteFormFields({ form, signedInAs }: { form: SiteForm; signedInAs: { name: string; email: string } | null }) {
   const [answers, setAnswers] = useState<Answers>({});
-  const [website, setWebsite] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function submit(event: FormEvent) {
@@ -86,7 +86,7 @@ export function SiteFormFields({ form, signedInAs }: { form: SiteForm; signedInA
       const res = await fetch(`/api/forms/${form.key}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...answers, website }),
+        body: JSON.stringify({ ...answers, [HONEYPOT_KEY]: honeypot }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Something went wrong, try again in a minute");
@@ -122,8 +122,20 @@ export function SiteFormFields({ form, signedInAs }: { form: SiteForm; signedInA
         />
       ))}
       <div className="pub-honeypot" aria-hidden="true">
-        <label htmlFor="frm-website">Website</label>
-        <input id="frm-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        <label htmlFor="frm-hp-check">Leave this empty</label>
+        <input
+          id="frm-hp-check"
+          name={HONEYPOT_KEY}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore="true"
+          data-form-type="other"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
       </div>
       {form.notice && <p className="frm-notice">{form.notice}</p>}
       <p className="frm-notice">
