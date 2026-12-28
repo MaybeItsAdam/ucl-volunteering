@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backStep, parentOf, slideFor } from "./screens";
+import { backStep, isDetail, parentOf, slideFor } from "./screens";
 
 describe("Back", () => {
   it("leaves the app from the calendar and from the saved copy of it", () => {
@@ -49,5 +49,14 @@ describe("slides", () => {
     expect(slideFor("/calendar", "/opportunities")).toBeNull();
     expect(slideFor("/portal/calendar", "/portal/calendar/list")).toBeNull();
     expect(slideFor("/timetable", "/timetable")).toBeNull();
+  });
+});
+
+describe("forms", () => {
+  it("slide in, and go back to the list of forms", () => {
+    expect(isDetail("/forms")).toBe(true);
+    expect(isDetail("/forms/welfare")).toBe(true);
+    expect(parentOf("/forms/welfare")).toBe("/forms");
+    expect(parentOf("/forms")).toBe("/calendar");
   });
 });

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <article className="page narrow prose">
       <JsonLd data={breadcrumbs([{ name: "Privacy", path: "/privacy" }])} />
       <header className="page-head">
-        <span className="micro-label">Updated 7 November 2026</span>
+        <span className="micro-label">Updated 28 December 2026</span>
         <h1>Privacy</h1>
       </header>
 
@@ -30,6 +30,22 @@ export default function PrivacyPage() {
         The calendar, the list of places to volunteer and the maps need no account, and we don&apos;t record who looks
         at them. If you log a Zero Food Waste shift, the outlet, the shift leaders&apos; names you type and the counts
         of food collected go to the society&apos;s tracking spreadsheet (Google Sheets)
+      </p>
+
+      <h2>Forms</h2>
+      <p>
+        What you send through our forms is kept so the society can act on it. Feedback and welfare concerns don&apos;t
+        record who sent them, unless you write that in your answers, though our hosting provider keeps ordinary server
+        logs. A project or partnership proposal holds the contact details you give. A committee application holds your
+        name, UCL email address and answers. The committee reads feedback and proposals; only the society&apos;s
+        principals and site admins read applications and welfare concerns, which may include sensitive information you
+        choose to tell us. We keep responses until they are no longer needed; email us to have yours deleted
+      </p>
+      <p>
+        To stop flooding, we temporarily keep a scrambled code made from your network address (or your account, for
+        committee applications) and a count for the hour. It&apos;s used only for that, isn&apos;t stored with your
+        answers — so feedback and welfare concerns stay anonymous — and is deleted once the hour is over, the next time
+        a form is sent
       </p>
 
       <h2>When you sign in</h2>

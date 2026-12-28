@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, BookUser, CalendarRange, CircleCheckBig, Ellipsis, HeartHandshake, ListChecks, Settings, Users } from "lucide-react";
+import { BookOpen, BookUser, CalendarRange, CircleCheckBig, Ellipsis, HeartHandshake, Inbox, ListChecks, Settings, Users } from "lucide-react";
 import { Sheet } from "@/components/Sheet";
 import { APP_PAGE_HREFS, phoneTabs, type AppPage } from "@/lib/app-pages";
 
@@ -13,6 +13,7 @@ export const PAGE_META: Record<AppPage, { label: string; icon: typeof Users }> =
   calendar: { label: "Schedule", icon: CalendarRange },
   planner: { label: "Planner", icon: ListChecks },
   volunteers: { label: "Volunteers", icon: BookUser },
+  responses: { label: "Responses", icon: Inbox },
   whats_on: { label: "What's on", icon: HeartHandshake },
   members: { label: "Members", icon: Users },
   settings: { label: "Settings", icon: Settings },
