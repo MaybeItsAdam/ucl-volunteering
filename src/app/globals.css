@@ -574,7 +574,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); widt
   :is(.app-bar, .pub-bar):has(.site-nav-divider) .site-nav a { min-height: 40px; }
   :is(.app-bar, .pub-bar):has(.site-nav-divider) .site-nav-divider { margin-block: 10px; }
   :is(.app-bar, .pub-bar):has(.site-nav-divider) > :not(.site-nav, .app-tabs) { min-height: 52px; }
-  :root:has(.site-nav-divider) { --bar-extra: 40px; }
+  /* Only the value before BarHeight measures the bar. */
+  :root:has(.site-nav-divider) { --bar-extra: 77px; }
 }
 
 /* The pages behind the phone tab bar's "More". */

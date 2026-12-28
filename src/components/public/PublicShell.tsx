@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { AccountButton } from "@/components/AccountButton";
+import { BarHeight } from "@/components/BarHeight";
 import { SiteNav } from "@/components/SiteNav";
 import { ThemeToggle } from "@/components/ThemeSetting";
 import { VolSocHand } from "@/components/landing/VolSocHand";
@@ -32,6 +33,7 @@ export async function PublicShell({ children }: { children: ReactNode }) {
           <ThemeToggle />
           <AccountButton member={member} />
         </div>
+        <BarHeight />
       </header>
       <main className="pub-main">{children}</main>
     </div>

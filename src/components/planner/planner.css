@@ -69,9 +69,6 @@
   .planner-column > .panel-head { display: none; }
   .planner-task-title { min-height: 24px; font-size: 15px; }
   .planner-quickadd .input, .planner-event-filter .input { min-height: 44px; }
-  .planner-quickadd { flex-wrap: wrap; }
-  .planner-quickadd .input { flex: 1 1 100%; }
-  .planner-quickadd .planner-quick-who { flex: 1 1 100%; }
   .planner-quickadd .button { flex: 1; min-height: 44px; }
   .planner-event-filter { flex: 1 1 100%; }
   .planner-toolbar .segmented button { min-height: 40px; }
