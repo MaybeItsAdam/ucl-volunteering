@@ -306,13 +306,14 @@
 
 /* Phones: the week bar in one row, its arrows close together. */
 @media (max-width: 719px) {
-  .plan-bar { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .plan-bar { display: flex; flex-wrap: wrap; gap: 8px; }
   .plan-bar-week { flex: none; gap: 4px; }
   .plan-bar-week .icon-button { width: 36px; height: 36px; }
   .plan-bar-week .button.small { display: none; }
   .plan-range { font-size: 17px; margin-left: 2px; }
   .plan-range-term { display: none; }
-  .plan-bar-tools { flex: 1; min-width: 0; }
+  /* Views, feeds and sync get their own row rather than running off the edge. */
+  .plan-bar-tools { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; overflow: visible; }
   .plan-subnav-long { display: none; }
 }
 .plan-subnav-short { display: none; }

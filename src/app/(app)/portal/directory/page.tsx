@@ -25,8 +25,7 @@ export default async function DirectoryAdminPage() {
         <h1>Directory</h1>
       </header>
       <p className="muted small">
-        The places on the public <Link href="/opportunities">Volunteering in London</Link> page. Every card shows when to turn up, how to sign
-        up and what you need, so fill those in. Once you&apos;ve checked an entry is still right, press &ldquo;Still right&rdquo;
+        Shown on <Link href="/opportunities">Volunteering in London</Link>. Press &ldquo;Still right&rdquo; once you&apos;ve checked a place
       </p>
       {entries === null ? (
         <div className="notice bad" role="alert">

@@ -32,12 +32,15 @@ export function FreeTimeHeatmap({
   }, [volunteers]);
   const max = Math.max(0, ...counts.values());
 
+  // An empty grid says nothing and pushes the volunteers a screen further down.
+  if (!max && !selected) return null;
+
   return (
     <div className="vol-heat">
       <div className="vol-heat-head">
         <span className="micro-label">Who&apos;s free when</span>
         <span className="muted small">
-          {max ? `Darkest is ${max} ${max === 1 ? "person" : "people"}, pick a time to see who` : "Nobody here has filled in their week yet"}
+          {max ? `Darkest is ${max} ${max === 1 ? "person" : "people"}, pick a time to see who` : "Nobody is free then"}
         </span>
       </div>
       <div className="vol-heat-grid" role="grid" aria-label="How many volunteers are free in each half-hour">

@@ -256,6 +256,8 @@ a, button, [role="button"], label, summary { touch-action: manipulation; }
 .page-head > .micro-label { grid-column: 1; }
 .page-head h1 { grid-column: 1; font-size: 28px; letter-spacing: -.01em; }
 .page-actions { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+/* Actions placed in the page itself, not its head, must not open a second column. */
+.page > .page-actions { grid-column: auto; grid-row: auto; justify-content: flex-start; }
 
 /* A raised panel: half a step of tone plus a hairline. Never nested. */
 .panel {
@@ -564,6 +566,23 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); widt
 @media (max-width: 768px) { .site-nav { display: none; } }
 .app-main { padding: 24px max(24px, var(--safe-right)) 48px max(24px, var(--safe-left)); }
 
+/* A committee member has eleven links, more than one row holds: they take a
+   row of their own under the brand, and wrap before they are ever cut off. */
+@media (min-width: 769px) and (max-width: 1599px) {
+  :is(.app-bar, .pub-bar):has(.site-nav-divider) { flex-wrap: wrap; height: auto; row-gap: 0; }
+  :is(.app-bar, .pub-bar):has(.site-nav-divider) .site-nav { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; overflow: visible; }
+  :is(.app-bar, .pub-bar):has(.site-nav-divider) .site-nav a { min-height: 40px; }
+  :is(.app-bar, .pub-bar):has(.site-nav-divider) .site-nav-divider { margin-block: 10px; }
+  :is(.app-bar, .pub-bar):has(.site-nav-divider) > :not(.site-nav, .app-tabs) { min-height: 52px; }
+  /* Only the value before BarHeight measures the bar. */
+  :root:has(.site-nav-divider) { --bar-extra: 77px; }
+}
+
+/* The pages behind the phone tab bar's "More". */
+.app-more { list-style: none; margin: 8px 0 0; padding: 0; }
+.app-more li + li { border-top: 1px solid var(--line); }
+.app-more a { display: flex; align-items: center; gap: 14px; min-height: 56px; font-size: 16px; font-weight: 600; text-decoration: none; }
+
 /* Account menu (top bar, wide screens). */
 .account-menu { position: relative; }
 .account-trigger {
@@ -634,14 +653,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); widt
     gap: 0; padding: 6px var(--safe-right) max(6px, var(--safe-bottom)) var(--safe-left);
     background: var(--raised); border-top: 1px solid var(--line);
   }
-  .app-tabs a {
-    flex: 1; flex-direction: column; justify-content: center; gap: 3px;
-    min-height: 50px; padding: 0; margin: 0; border: 0;
-    font-size: 9px; letter-spacing: .12em;
+  .app-tabs > a, .app-tabs > button {
+    display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 50px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+    font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--muted); white-space: nowrap;
   }
-  .app-tabs a.active { border: 0; }
+  .app-tabs > a.active, .app-tabs > button.active { border: 0; color: var(--ink); }
   .app-tab-icon { width: 44px; height: 26px; border-radius: var(--radius-control); transition: background-color .18s ease; }
-  .app-tabs a.active .app-tab-icon { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+  .app-tabs > .active .app-tab-icon { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
 
   .app-main { padding: 0 max(16px, var(--safe-right)) 32px max(16px, var(--safe-left)); }
   .app-shell.has-tabs .app-main { padding-bottom: calc(88px + var(--safe-bottom)); }

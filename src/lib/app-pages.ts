@@ -35,3 +35,18 @@ export function availablePages(profile: AccessProfile | null): AppPage[] {
 export function committeeTabs(pages: AppPage[]): AppPage[] {
   return pages.filter((p) => p !== "whats_on" && p !== "settings");
 }
+
+/** The committee's pages that keep a place on the phone's tab bar. */
+const PHONE_TABS: AppPage[] = ["my_tasks", "calendar", "planner", "volunteers"];
+
+/**
+ * The phone's tab bar holds five things at most before the labels run into each
+ * other, so a longer list keeps four and puts the rest behind "More".
+ */
+export function phoneTabs(pages: AppPage[]): { tabs: AppPage[]; more: AppPage[] } {
+  if (pages.length <= 5) return { tabs: pages, more: [] };
+  return {
+    tabs: pages.filter((p) => PHONE_TABS.includes(p)),
+    more: pages.filter((p) => !PHONE_TABS.includes(p)),
+  };
+}

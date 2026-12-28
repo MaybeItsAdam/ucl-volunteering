@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { AccountButton } from "@/components/AccountButton";
 import { AppNavProvider, AppTabs } from "@/components/AppNav";
+import { BarHeight } from "@/components/BarHeight";
 import { SiteNav } from "@/components/SiteNav";
 import { AppTitleBar } from "@/components/AppTitleBar";
 import { TabSwipe } from "@/components/TabSwipe";
@@ -34,6 +35,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
             <ThemeToggle />
             <AccountButton member={member} />
           </div>
+          <BarHeight />
         </header>
         <AppTitleBar />
         <main className="app-main">

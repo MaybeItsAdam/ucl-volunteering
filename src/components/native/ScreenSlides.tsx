@@ -6,7 +6,7 @@ import { slideFor } from "@/lib/screens";
 import { canSlide, screenArrived, slide } from "@/lib/slide";
 
 // Tabs and segmented views switch in place, as native ones do.
-const SWITCHERS = ".pub-nav, .app-tabs, .site-nav, .segmented, .subnav";
+const SWITCHERS = ".pub-nav, .app-tabs, .app-more, .site-nav, .segmented, .subnav";
 
 /** In the app, links into and out of a sub-screen slide. */
 export function ScreenSlides() {

@@ -6,7 +6,9 @@
    .tag, .segmented, .subnav, .field, .avatar). Everything here is prefixed planner-.
    ========================================================================== */
 
-.planner { display: grid; gap: 12px; }
+.planner { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+/* Five columns need more than the usual page width. */
+.page.planner-page:not(.narrow) { max-width: 1440px; width: 100%; }
 .planner-error { color: var(--danger-text); font-size: 13px; margin: 0; }
 .planner-subnav { margin-bottom: 12px; }
 
@@ -27,7 +29,7 @@
 
 /* Five columns; below their comfortable width the board scrolls sideways rather than squashing cards. */
 .planner-board {
-  display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; align-items: start;
+  display: grid; grid-template-columns: repeat(5, minmax(240px, 1fr)); gap: 12px; align-items: start;
   overflow-x: auto;
 }
 .planner-column-hint { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--line); }
@@ -44,7 +46,8 @@
 .planner-task-event { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
 .planner-task-event:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .planner-task-doc { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.planner-task-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.planner-task-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.planner-task-moves { margin-left: auto; }
 .planner-task-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted); }
 .planner-task-who .avatar { width: 20px; height: 20px; font-size: 9px; flex: none; }
 .planner-task-foot .button { flex: none; }
@@ -52,17 +55,20 @@
 @media (max-width: 768px) {
   /* One column at a time, picked with the switch, full width. */
   .planner-subnav a { min-height: 44px; }
-  /* Five columns don't fit one row on a phone, so the switch wraps rather than hiding some off the edge. */
-  .planner-columns-switch { display: flex; flex-wrap: wrap; }
-  .planner-columns-switch button { flex: 1 1 auto; justify-content: center; min-height: 44px; white-space: nowrap; }
+  /* Filters in pairs, and the quick add in two rows, so the items start near the top. */
+  .planner-toolbar { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 1.25fr); gap: 8px; }
+  .planner-toolbar .input { width: 100%; }
+  .planner-quickadd { flex-wrap: wrap; }
+  .planner-quickadd > input.input { flex-basis: 100%; }
+  .planner-quickadd .planner-quick-who { flex: 1 1 0; }
+  /* One row of columns, scrolled sideways. */
+  .planner-columns-switch { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .planner-columns-switch button { flex: 1 0 auto; justify-content: center; min-height: 44px; white-space: nowrap; }
   .planner-board { grid-template-columns: minmax(0, 1fr); overflow-x: visible; }
   .planner-column:not([data-active]) { display: none; }
   .planner-column > .panel-head { display: none; }
   .planner-task-title { min-height: 24px; font-size: 15px; }
   .planner-quickadd .input, .planner-event-filter .input { min-height: 44px; }
-  .planner-quickadd { flex-wrap: wrap; }
-  .planner-quickadd .input { flex: 1 1 100%; }
-  .planner-quickadd .planner-quick-who { flex: 1 1 100%; }
   .planner-quickadd .button { flex: 1; min-height: 44px; }
   .planner-event-filter { flex: 1 1 100%; }
   .planner-toolbar .segmented button { min-height: 40px; }
