@@ -4,7 +4,6 @@ import { ZeroFoodWasteForm } from "@/components/public/ZeroFoodWasteForm";
 import { ALERT_COLUMNS, type CollectionAlert } from "@/lib/collections";
 import { londonDayKey, londonTime } from "@/lib/planTime";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
-import { ZFW_SHEET_URL } from "@/lib/zeroFoodWaste";
 
 export const metadata: Metadata = {
   title: "Zero Food Waste log",
@@ -58,9 +57,7 @@ export default async function ZeroFoodWastePage() {
       <CollectionAlerts />
       <p className="muted pub-lede">
         One entry per outlet, straight after your shift. It goes into the team&apos;s{" "}
-        <a href={ZFW_SHEET_URL} target="_blank" rel="noreferrer">
-          tracking sheet
-        </a>
+        tracking sheet.
       </p>
       <ZeroFoodWasteForm today={londonDayKey(new Date())} />
     </section>
