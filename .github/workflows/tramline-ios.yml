@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Xcode 27 is only on this label; macos-15 and macos-26 stop at 26.x.
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       # Checks out commit_ref itself, so no separate checkout.
@@ -42,6 +43,17 @@ jobs:
         uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
+
+      - name: Require the iOS 27 SDK
+        # App Store Connect refuses iOS uploads built with an SDK older than
+        # iOS 27 from April 2027. Fail here rather than at upload time.
+        run: |
+          sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "$(xcodebuild -version | head -1), iOS SDK $sdk"
+          if [ "${sdk%%.*}" -lt 27 ]; then
+            echo "::error::iOS SDK $sdk is older than 27. Use runs-on: xcode-27."
+            exit 1
+          fi
 
       - uses: pnpm/action-setup@v6  # the version in package.json's packageManager
 

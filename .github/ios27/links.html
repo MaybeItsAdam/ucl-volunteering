@@ -1,0 +1,15 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width">
+<body style="font: 17px -apple-system; padding: 30vh 20px; word-break: break-all">
+<h1>Link check</h1>
+<script>
+  // Stands in for the site in the simulator (ios27-check.yml): shows, and
+  // reports to the local server, each link the native shell hands the page.
+  const say = (k, v) => {
+    document.body.insertAdjacentHTML("beforeend", `<p>${k}: ${v}</p>`);
+    fetch("/report?" + new URLSearchParams({ k, v }));
+  };
+  const app = window.Capacitor.Plugins.App;
+  app.addListener("appUrlOpen", ({ url }) => say("appUrlOpen", url));
+  app.getLaunchUrl().then((launch) => say("launchUrl", launch?.url ?? "none"));
+</script>
